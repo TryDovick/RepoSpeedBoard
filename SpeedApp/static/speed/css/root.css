@@ -1,0 +1,28 @@
+:root {
+    --bg: linear-gradient(135deg, #111827 0%, #0b1220 50%, #111827 100%);
+    --card: rgba(255, 255, 255, 0.06);
+    --stroke: rgba(255, 255, 255, 0.12);
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #06b6d4;
+    --accent-2: #8b5cf6;
+    --radius: 16px;
+
+    /* Success colors */
+    --success: #10b981;
+    --success-light: #34d399;
+    --success-bg: rgba(16, 185, 129, 0.25);
+    --success-border: rgba(16, 185, 129, 0.45);
+
+    /* Error colors */
+    --error: #ef4444;
+    --error-light: #fca5a5;
+    --error-bg: rgba(239, 68, 68, 0.25);
+
+    /* Timer colors */
+    --timer: #93c5fd;
+
+    /* Text colors */
+    --text-secondary: #cfd5df;
+    --text-placeholder: #6b7280;
+}

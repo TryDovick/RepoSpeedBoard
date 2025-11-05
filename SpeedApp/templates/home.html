@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'speed/css/homePage/home.css' %}">
+    <link rel="stylesheet" href="{% static 'speed/css/root.css' %}">
+    <title>Document</title>
+</head>
+<header class="site-header">
+    <div class="site-header__inner">
+        <h1 class="brand">SpeedBoard</h1>
+    </div>
+</header>
+<div id="welcomePopup" class="popup-overlay">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h2 class="popup-title">Добро пожаловать!</h2>
+        </div>
+        <div class="popup-body">
+            <p class="popup-text">
+                <strong>Клавотонки</strong> — это тренажёр скоропечатания. Выберите режим и печатайте предложенный
+                текст,
+                а мы будем подсвечивать ошибки, считать время и помогать улучшать скорость и точность.
+                Авторизуйтесь, чтобы сохранять результаты и соревноваться с друзьями.
+            </p>
+        </div>
+        <div class="popup-footer">
+            <button class="btn btn--primary" onclick="closePopup()">Перейти к режимам</button>
+            <label class="popup-checkbox">
+                <input type="checkbox" id="dontShowAgain">
+                Не показывать снова
+            </label>
+        </div>
+    </div>
+</div>
+<main class="content">
+    <section class="main-card">
+        <h1 class="main-title">SpeedBoard</h1>
+        <p class="main-subtitle">Выберите режим, чтобы начать:</p>
+
+        <div class="modes-grid">
+            <!-- Обучение -->
+            <div class="mode-card learning" onclick="startTraining()">
+                <div class="mode-icon">📚</div>
+                <h3 class="mode-title">Обучение</h3>
+                <p class="mode-description">
+                    Поэтапные упражнения для освоения слепой печати.
+                    Начните с основ и постепенно повышайте сложность.
+                </p>
+            </div>
+
+            <!-- Быстрый старт -->
+            <div class="mode-card quick">
+                <a href="/fastStart/" onclick="startQuickGame(); return false;">
+                    <div class="mode-icon">⚡</div>
+                    <h3 class="mode-title">Быстрый старт</h3>
+                    <p class="mode-description">
+                        Мгновенно начните печатать тестовый текст.
+                        Идеально для быстрой проверки скорости и точности.
+                    </p>
+                </a>
+            </div>
+
+            <!-- Своя игра -->
+            <div class="mode-card custom" onclick="startCustomGame()">
+                <div class="mode-icon">🎮</div>
+                <h3 class="mode-title">Своя игра</h3>
+                <p class="mode-description">
+                    Задайте собственный текст и параметры соревнования.
+                    Создайте уникальные испытания для себя и друзей.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+<script>
+    function showPopup() {
+            const dontShow = localStorage.getItem('dontShowWelcome');
+            if (!dontShow) {
+                document.getElementById('welcomePopup').style.display = 'flex';
+            }
+        }
+
+        function closePopup() {
+            const dontShowAgain = document.getElementById('dontShowAgain').checked;
+            if (dontShowAgain) {
+                localStorage.setItem('dontShowWelcome', 'true');
+            }
+            document.getElementById('welcomePopup').style.display = 'none';
+        }
+
+        // Закрытие попапа при клике вне окна
+        document.getElementById('welcomePopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+
+        // Показать попап при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(showPopup, 300); // Небольшая задержка для плавности
+        });
+</script>
+</html>
