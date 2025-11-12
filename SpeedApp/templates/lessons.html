@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'speed/css/lessons/lessons.css' %}">
+    <link rel="stylesheet" href="{% static 'speed/css/root.css' %}">
+    <title>Document</title>
+</head>
+    <body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <h1 class="brand">Клавогонки</h1>
+      <a class="btn btn--login login-btn" href="/./">На главную</a>
+    </div>
+  </header>
+  <main class="content">
+    <section class="card">
+      <h2 class="title">Обучение</h2>
+      <p class="lead">Печатайте текст; нужная клавиша подсвечивается на экранной клавиатуре.</p>
+      <div id="display" class="prompt"></div>
+      <form class="input-row" onsubmit="return false">
+        <input class="text-input" type="text" id="word" placeholder="Начните печатать..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      </form>
+      <div id="status" class="status"></div>
+
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+  </main>
+  <script src="{% static 'speed/js/lessonsScripts/lessons.js' %}"></script>
+</body>
+</html>

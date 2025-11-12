@@ -6,4 +6,5 @@ urlpatterns = [
 
     path("", views.home, name="home"),
     path("fastStart/", views.fastStart, name="fastStart"),
+    path("lessons/", views.lessons, name="lessons"),
 ]

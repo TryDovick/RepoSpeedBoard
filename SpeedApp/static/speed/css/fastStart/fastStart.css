@@ -3,7 +3,9 @@
     box-sizing: border-box;
 }
 
-
+a {
+    text-decoration: none;
+}
 html,
 body {
     height: 100%;

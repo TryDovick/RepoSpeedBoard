@@ -10,7 +10,9 @@
 </head>
 <header class="site-header">
     <div class="site-header__inner">
-        <h1 class="brand">SpeedBoard</h1>
+        <a href="/./">
+            <h1 class="brand">SpeedBoard</h1>
+        </a>    
     </div>
 </header>
 <div id="welcomePopup" class="popup-overlay">
@@ -20,7 +22,7 @@
         </div>
         <div class="popup-body">
             <p class="popup-text">
-                <strong>Клавотонки</strong> — это тренажёр скоропечатания. Выберите режим и печатайте предложенный
+                <strong>Клавогонки</strong> — это тренажёр скоропечатания. Выберите режим и печатайте предложенный
                 текст,
                 а мы будем подсвечивать ошибки, считать время и помогать улучшать скорость и точность.
                 Авторизуйтесь, чтобы сохранять результаты и соревноваться с друзьями.
@@ -43,12 +45,14 @@
         <div class="modes-grid">
             <!-- Обучение -->
             <div class="mode-card learning" onclick="startTraining()">
-                <div class="mode-icon">📚</div>
-                <h3 class="mode-title">Обучение</h3>
-                <p class="mode-description">
-                    Поэтапные упражнения для освоения слепой печати.
-                    Начните с основ и постепенно повышайте сложность.
-                </p>
+                <a href="/lessons/" onclick="startQuickGame(); return false;">
+                    <div class="mode-icon">📚</div>
+                    <h3 class="mode-title">Обучение</h3>
+                    <p class="mode-description">
+                        Поэтапные упражнения для освоения слепой печати.
+                        Начните с основ и постепенно повышайте сложность.
+                    </p>
+                </a>
             </div>
 
             <!-- Быстрый старт -->

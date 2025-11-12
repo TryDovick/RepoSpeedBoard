@@ -7,3 +7,7 @@ def home(request):
 def fastStart(request):
     
     return render(request, 'fastStart.html')
+
+def lessons(request):
+    
+    return render(request, 'lessons.html')
