@@ -443,3 +443,67 @@ body {
         font-size: 24px;
     }
 }
+.site-footer {
+    position: sticky;
+    bottom: 0;
+    backdrop-filter: saturate(140%) blur(10px);
+    background: rgba(17, 24, 39, 0.6);
+    border-top: 1px solid var(--stroke);
+    z-index: 10;
+    margin-top: auto;
+}
+
+.site-footer__inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+/*ПОдвал*/
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 22px;
+    margin: 0;
+}
+
+.site-footer__inner ul {
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer__inner li {
+    display: flex;
+    align-items: center;
+}
+
+.site-footer__inner a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: aliceblue;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.site-footer__inner a:hover {
+    opacity: 0.8;
+}
+
+.site-footer__inner img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}

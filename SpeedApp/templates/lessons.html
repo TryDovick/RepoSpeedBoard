@@ -8,11 +8,12 @@
     <link rel="stylesheet" href="{% static 'speed/css/root.css' %}">
     <title>Document</title>
 </head>
-    <body>
+<body>
   <header class="site-header">
     <div class="site-header__inner">
-      <h1 class="brand">Клавогонки</h1>
-      <a class="btn btn--login login-btn" href="/./">На главную</a>
+      <a href="/./">
+        <h1 class="brand">SpeedBoard</h1>
+      </a>
     </div>
   </header>
   <main class="content">
@@ -28,6 +29,26 @@
       <div class="keyboard" id="keyboard"></div>
     </section>
   </main>
+  <footer>
+    <div class="site-footer">
+      <div class="site-footer__inner">
+        <a href="/./">
+          <h1 class="brand">SpeedBoard</h1>
+        </a>
+        <ul>
+          <li><a href="https://github.com/TryDovick/RepoSpeedBoard">
+              <img src="{% static 'speed/img/icons8-git.svg' %}" alt="Git">Git
+            </a></li>
+          <li><a href="@Roza1ind">
+              <img src="{% static 'speed/img/icons8-vk-50.svg' %}" alt="VK">VK
+            </a></li>
+          <li><a href="https://vk.com/dudosattaker">
+              <img src="{% static 'speed/img/icons8-telega.svg' %}" alt="Telegram">Telegram
+            </a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
   <script src="{% static 'speed/js/lessonsScripts/lessons.js' %}"></script>
 </body>
 </html>

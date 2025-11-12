@@ -68,17 +68,46 @@
             </div>
 
             <!-- Своя игра -->
-            <div class="mode-card custom" onclick="startCustomGame()">
-                <div class="mode-icon">🎮</div>
-                <h3 class="mode-title">Своя игра</h3>
-                <p class="mode-description">
-                    Задайте собственный текст и параметры соревнования.
-                    Создайте уникальные испытания для себя и друзей.
-                </p>
+            <!-- Своя игра -->
+            <div class="mode-card custom">
+                <a href="/custom/" onclick="startCustomGame(); return false;">
+                    <div class="mode-icon">🎮</div>
+                    <h3 class="mode-title">Своя игра</h3>
+                    <p class="mode-description">
+                        Задайте собственный текст и параметры соревнования.
+                        Создайте уникальные испытания для себя и друзей.
+                    </p>
+                </a>
             </div>
+            
+            <script>
+                function startCustomGame() {
+                    window.location.href = '/custom/';
+                }
+            </script>
         </div>
     </section>
 </main>
+<footer>
+    <div class="site-footer">
+        <div class="site-footer__inner">
+            <a href="/./">
+                <h1 class="brand">SpeedBoard</h1>
+            </a>
+            <ul>
+                <li><a href="https://github.com/TryDovick/RepoSpeedBoard">
+                        <img src="{% static 'speed/img/icons8-git.svg' %}" alt="Git">Git
+                    </a></li>
+                <li><a href="@Roza1ind">
+                        <img src="{% static 'speed/img/icons8-vk-50.svg' %}" alt="VK">VK
+                    </a></li>
+                <li><a href="https://vk.com/dudosattaker">
+                        <img src="{% static 'speed/img/icons8-telega.svg' %}" alt="Telegram">Telegram
+                    </a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
 </body>
 <script>
     function showPopup() {

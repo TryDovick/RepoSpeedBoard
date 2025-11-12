@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'speed/css/fastStart/fastStart.css' %}">
+    <link rel="stylesheet" href="{% static 'speed/css/customPage/custom.css' %}">
+    <link rel="stylesheet" href="{% static 'speed/css/root.css' %}">
+    <title>SpeedBoard - Своя игра</title>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="/./">
+                <h1 class="brand">SpeedBoard</h1>
+            </a>
+        </div>
+    </header>
+    <main class="content">
+        <section class="card">
+            <h2 class="title">Своя игра</h2>
+            <p class="lead">Выберите текст для тренировки:</p>
+
+            <!-- Блок выбора текста -->
+            <div class="text-selection" id="textSelection">
+                {% for text in texts %}
+                <div class="text-option" data-text="{{ text }}">
+                    <div class="text-preview">{{ text|truncatewords:10 }}</div>
+                    <button class="btn btn--select" type="button">Выбрать</button>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Блок игры (изначально скрыт) -->
+            <div class="game-area" id="gameArea" style="display: none;">
+                <div id="display" class="prompt"></div>
+                <form class="input-row" onsubmit="return false">
+                    <input class="text-input" type="text" id="word" placeholder="Начните печатать..." autocomplete="off"
+                        autocorrect="off" autocapitalize="off" spellcheck="false" />
+                    <button class="btn" type="button" id="reset">Сброс</button>
+                </form>
+                <div class="toolbar">
+                    <button class="btn btn--start" type="button" id="startBtn">Начать печатать</button>
+                    <div class="timer" id="timer">—</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Ошибки:</span>
+                        <span class="stat-value" id="errors">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Скорость:</span>
+                        <span class="stat-value" id="speed">—</span>
+                    </div>
+                </div>
+                <div id="status" class="status"></div>
+
+                <!-- Кнопка возврата к выбору текста -->
+                <button class="btn btn--back" type="button" id="backBtn">Выбрать другой текст</button>
+            </div>
+        </section>
+    </main>
+
+</body>
+<footer>
+    <div class="site-footer">
+        <div class="site-footer__inner">
+            <a href="/./">
+                <h1 class="brand">SpeedBoard</h1>
+            </a>
+            <ul>
+                <li><a href="https://github.com/TryDovick/RepoSpeedBoard">
+                        <img src="{% static 'speed/img/icons8-git.svg' %}" alt="Git">Git
+                    </a></li>
+                <li><a href="@Roza1ind">
+                        <img src="{% static 'speed/img/icons8-vk-50.svg' %}" alt="VK">VK
+                    </a></li>
+                <li><a href="https://vk.com/dudosattaker">
+                        <img src="{% static 'speed/img/icons8-telega.svg' %}" alt="Telegram">Telegram
+                    </a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script src="{% static 'speed/js/homePageScript/home.js' %}"></script>
+<script src="{% static 'speed/js/customPageScript/custom.js' %}"></script>
+
+</html>
